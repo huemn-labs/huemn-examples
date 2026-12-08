@@ -1,0 +1,2822 @@
+{
+  "info": {
+    "_postman_id": "d794aa1e-9b3a-5375-a33a-b33aec588c24",
+    "name": "Huemn API",
+    "description": "Huemn face detection, comparison and collection search API. Generated from the Huemn OpenAPI contract (the public copy is openapi.json in this repository). Paste your API key into the `apiKey` collection variable's current value only; never commit or share it. Saved examples are real production responses from 8 Dec 2026, made with public-domain test portraits, with request, face, collection, batch, upload and operation IDs replaced by placeholders. Similarity is not identity proof. Send only images you are authorized to process.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Getting started",
+      "description": "Public health and pricing, then an authenticated usage read to confirm the API key works.",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Check service health\n\nOpenAPI operation: `health`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Check service health\n\nOpenAPI operation: `health`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Pricing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/pricing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "pricing"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Get public pricing\n\nPublic price list. No authentication, not billable, no tenant data. Cacheable for five minutes and readable cross-origin.\n\nOpenAPI operation: `getPricing`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/pricing",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "pricing"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "Get public pricing\n\nPublic price list. No authentication, not billable, no tenant data. Cacheable for five minutes and readable cross-origin.\n\nOpenAPI operation: `getPricing`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"version\": \"2026-12-02-storage-preview-1\",\n  \"effectiveDate\": \"2026-12-02\",\n  \"priceBook\": \"00065634-3221-5063-9107-a3b98c44fef8\",\n  \"currency\": \"USD\",\n  \"unit\": \"image\",\n  \"headline\": \"$1 per 1,000 images\",\n  \"volumeDiscounts\": \"Automatic, per organization, group and UTC calendar month.\",\n  \"groups\": [\n    {\n      \"id\": 1,\n      \"operations\": [\n        \"compareFaces\",\n        \"enrollFace\",\n        \"searchFaces\",\n        \"searchFacesById\",\n        \"associateFaces\",\n        \"searchUsers\",\n        \"searchUsersByUser\"\n      ],\n      \"tiers\": [\n        {\n          \"upTo\": 1000000,\n          \"usdPer1000Images\": \"1.00\"\n        },\n        {\n          \"upTo\": 5000000,\n          \"usdPer1000Images\": \"0.80\"\n        },\n        {\n          \"upTo\": 35000000,\n          \"usdPer1000Images\": \"0.60\"\n        },\n        {\n          \"upTo\": null,\n          \"usdPer1000Images\": \"0.40\"\n        }\n      ]\n    },\n    {\n      \"id\": 2,\n      \"operations\": [\n        \"detectFaces\"\n      ],\n      \"tiers\": [\n        {\n          \"upTo\": 1000000,\n          \"usdPer1000Images\": \"1.00\"\n        },\n        {\n          \"upTo\": 5000000,\n          \"usdPer1000Images\": \"0.80\"\n        },\n        {\n          \"upTo\": 35000000,\n          \"usdPer1000Images\": \"0.60\"\n        },\n        {\n          \"upTo\": null,\n          \"usdPer1000Images\": \"0.25\"\n        }\n      ]\n    }\n  ],\n  \"rules\": [\n    \"Charged only when a request is processed successfully (2xx), including results with zero faces or matches.\",\n    \"Failed requests are free.\",\n    \"Reads are free.\",\n    \"Deletes are free.\",\n    \"Face-storage billing is not active; no storage credits are deducted yet.\"\n  ],\n  \"trial\": {\n    \"amountUsd\": 1,\n    \"images\": 1000,\n    \"oncePerAccount\": true\n  },\n  \"storage\": {\n    \"status\": \"inactive\",\n    \"unit\": \"face-month\",\n    \"usdPer1000FaceMonths\": \"0.01\",\n    \"prorated\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Usage (last 24 hours)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/usage?from={{usageFrom}}&until={{usageUntil}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "usage"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{usageFrom}}"
+                },
+                {
+                  "key": "until",
+                  "value": "{{usageUntil}}"
+                }
+              ]
+            },
+            "description": "Get usage for a date range\n\nRequest counts for your credential's environment and purpose over a date range, plus the current number and size of stored face templates. The from/until range is required, half-open and at most 31 days. Request records are kept for a limited retention period, so this is not a bill, a price quote or a complete history. Requests that were accepted but never completed are reported with an unknown outcome. Failed requests and retries count as attempts here, but you are charged only for successfully processed requests. Usage reads do not count toward the per-minute inference request limit.\n\nOpenAPI operation: `getUsage`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/usage?from={{usageFrom}}&until={{usageUntil}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "usage"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "{{usageFrom}}"
+                    },
+                    {
+                      "key": "until",
+                      "value": "{{usageUntil}}"
+                    }
+                  ]
+                },
+                "description": "Get usage for a date range\n\nRequest counts for your credential's environment and purpose over a date range, plus the current number and size of stored face templates. The from/until range is required, half-open and at most 31 days. Request records are kept for a limited retention period, so this is not a bill, a price quote or a complete history. Requests that were accepted but never completed are reported with an unknown outcome. Failed requests and retries count as attempts here, but you are charged only for successfully processed requests. Usage reads do not count toward the per-minute inference request limit.\n\nOpenAPI operation: `getUsage`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"<request-id>\",\n  \"usage\": {\n    \"activeTemplates\": 0,\n    \"coverage\": \"retained_records_only\",\n    \"encryptedTemplateBytes\": 0,\n    \"from\": \"2026-12-07T11:21:46Z\",\n    \"operations\": [\n      {\n        \"admitted\": 4,\n        \"completed\": 4,\n        \"failed\": 2,\n        \"operation\": \"compare\",\n        \"succeeded\": 2,\n        \"unknown\": 0\n      },\n      {\n        \"admitted\": 5,\n        \"completed\": 5,\n        \"failed\": 0,\n        \"operation\": \"detect\",\n        \"succeeded\": 5,\n        \"unknown\": 0\n      },\n      {\n        \"admitted\": 4,\n        \"completed\": 4,\n        \"failed\": 0,\n        \"operation\": \"enroll\",\n        \"succeeded\": 4,\n        \"unknown\": 0\n      },\n      {\n        \"admitted\": 12,\n        \"completed\": 12,\n        \"failed\": 0,\n        \"operation\": \"search\",\n        \"succeeded\": 12,\n        \"unknown\": 0\n      }\n    ],\n    \"until\": \"2026-12-08T11:21:46Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const until = new Date(Math.floor(Date.now() / 1000) * 1000);",
+                  "const from = new Date(until.getTime() - 24 * 3600 * 1000);",
+                  "pm.collectionVariables.set('usageFrom', from.toISOString().replace('.000Z', 'Z'));",
+                  "pm.collectionVariables.set('usageUntil', until.toISOString().replace('.000Z', 'Z'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Face detection",
+      "description": "Detect faces in one image. Images up to 1 MiB go inline as base64; larger images need a private upload ticket first.",
+      "item": [
+        {
+          "name": "Detect faces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/detect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"attributes\": \"all\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `detectFaces`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/faces/detect",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "faces",
+                    "detect"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"attributes\": \"all\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `detectFaces`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"faces\": [\n    {\n      \"boundingBox\": {\n        \"height\": 0.1933460998535156,\n        \"left\": 0.34358498255411785,\n        \"top\": 0.14609232584635418,\n        \"width\": 0.17514165242513022\n      },\n      \"confidence\": 0.8347219824790955,\n      \"landmarks\": [\n        {\n          \"type\": \"eyeLeft\",\n          \"x\": 0.3898339907328288,\n          \"y\": 0.21847521464029948\n        },\n        {\n          \"type\": \"eyeRight\",\n          \"x\": 0.4729835828145345,\n          \"y\": 0.2216229502360026\n        },\n        {\n          \"type\": \"nose\",\n          \"x\": 0.42751350402832033,\n          \"y\": 0.26234878540039064\n        },\n        {\n          \"type\": \"mouthLeft\",\n          \"x\": 0.3849885622660319,\n          \"y\": 0.27870259602864583\n        },\n        {\n          \"type\": \"mouthRight\",\n          \"x\": 0.4704654693603515,\n          \"y\": 0.28151885986328123\n        }\n      ],\n      \"orientation\": {\n        \"label\": \"front\",\n        \"percentage\": 98.47\n      },\n      \"pose\": {\n        \"pitch\": -9.557753736467616,\n        \"roll\": 3.2182947205940367,\n        \"yaw\": 3.056797527389007\n      },\n      \"quality\": {\n        \"class\": \"high\",\n        \"score\": 0.9999885973046104\n      }\n    }\n  ],\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create private image upload ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/images/uploads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "images",
+                "uploads"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"detect\",\n  \"contentLength\": {{imageContentLength}},\n  \"contentType\": \"image/jpeg\",\n  \"sha256\": \"{{imageSha256}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Create an operation-bound private image upload ticket\n\nUses the existing destination-operation permission: detect, compare, faces:write for enroll, faces:search for search. Purpose derives from the credential. Collection is required only for enroll/search, subject and consent only for enroll. Upload references are single-use for the exact authorization binding before expiry; immutable object version/size/hash/type are verified before atomic consumption. Later failures still consume the reference. Explicit retry requires a fresh upload of identical bytes with the original idempotency key and request fields. Compare requires distinct references; source consumption can precede target validation failure. No list, public download, arbitrary URL, training use or embedding export. Hosted availability and deletion evidence remain release-gated.\n\nOpenAPI operation: `createImageUpload`."
+          },
+          "response": [
+            {
+              "name": "201 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/images/uploads",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "images",
+                    "uploads"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operation\": \"detect\",\n  \"contentLength\": {{imageContentLength}},\n  \"contentType\": \"image/jpeg\",\n  \"sha256\": \"{{imageSha256}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Create an operation-bound private image upload ticket\n\nUses the existing destination-operation permission: detect, compare, faces:write for enroll, faces:search for search. Purpose derives from the credential. Collection is required only for enroll/search, subject and consent only for enroll. Upload references are single-use for the exact authorization binding before expiry; immutable object version/size/hash/type are verified before atomic consumption. Later failures still consume the reference. Explicit retry requires a fresh upload of identical bytes with the original idempotency key and request fields. Compare requires distinct references; source consumption can precede target validation failure. No list, public download, arbitrary URL, training use or embedding export. Hosted availability and deletion evidence remain release-gated.\n\nOpenAPI operation: `createImageUpload`."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"expiresAt\": \"2026-12-08T11:26:51Z\",\n  \"method\": \"PUT\",\n  \"requestId\": \"<request-id>\",\n  \"requiredHeaders\": {\n    \"content-length\": \"1215060\",\n    \"content-type\": \"image/jpeg\",\n    \"if-none-match\": \"*\",\n    \"x-amz-checksum-sha256\": \"<redacted>\",\n    \"x-amz-expected-bucket-owner\": \"<aws-account-id>\",\n    \"x-amz-server-side-encryption\": \"aws:kms\",\n    \"x-amz-server-side-encryption-aws-kms-key-id\": \"<redacted>\",\n    \"x-amzn-trace-id\": \"<redacted>\"\n  },\n  \"uploadId\": \"<upload-id-1>\",\n  \"uploadUrl\": \"https://huemn-prod-image-uploads-<aws-account-id>-us-east-1.s3.us-east-1.amazonaws.com/uploads/production/<redacted>/<uploadId>?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=<redacted>&X-Amz-Date=<redacted>&X-Amz-Expires=299&X-Amz-Security-Token=<redacted>&X-Amz-Signature=<redacted>&X-Amz-SignedHeaders=<redacted>&x-id=PutObject\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Face comparison",
+      "description": "Compare the face in one image with the face in another.",
+      "item": [
+        {
+          "name": "Compare two faces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "compare"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceImage\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"targetImage\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Compare the faces in two images\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `compareFaces`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/faces/compare",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "faces",
+                    "compare"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceImage\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"targetImage\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Compare the faces in two images\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `compareFaces`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"match\": true,\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"operatingPointVersion\": \"sha256:acf86937f785410b21c04761ea0af9081a4bf348b4c178cdbf2abe58ece2a73e\",\n  \"requestId\": \"<request-id>\",\n  \"score\": 0.8223741922593502,\n  \"threshold\": 0.28\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Collections",
+      "description": "Create, list and read collections. The demo collection is deleted in the final Cleanup folder.",
+      "item": [
+        {
+          "name": "Create collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"postman-demo\",\n  \"retentionDays\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Create a collection\n\nCollections are free logical containers for faces. Use one collection per end customer or tenant; isolation is enforced by collection on the server, not by metadata.\n\nOpenAPI operation: `createCollection`."
+          },
+          "response": [
+            {
+              "name": "201 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"postman-demo\",\n  \"retentionDays\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Create a collection\n\nCollections are free logical containers for faces. Use one collection per end customer or tenant; isolation is enforced by collection on the server, not by metadata.\n\nOpenAPI operation: `createCollection`."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"collection\": {\n    \"createdAt\": \"2026-12-08T11:21:53.035850Z\",\n    \"id\": \"<collection-id-1>\",\n    \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n    \"name\": \"postman-capture\",\n    \"retentionDays\": null\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('collectionId', pm.response.json().collection.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List collections",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "List collections\n\nOpenAPI operation: `listCollections`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "List collections\n\nOpenAPI operation: `listCollections`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"collections\": [\n    {\n      \"createdAt\": \"2026-12-08T11:21:53.035850Z\",\n      \"id\": \"<collection-id-1>\",\n      \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n      \"name\": \"postman-capture\",\n      \"retentionDays\": null\n    }\n  ],\n  \"nextCursor\": null,\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get collection",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}"
+              ]
+            },
+            "description": "Get a collection\n\nOpenAPI operation: `getCollection`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}"
+                  ]
+                },
+                "description": "Get a collection\n\nOpenAPI operation: `getCollection`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"collection\": {\n    \"createdAt\": \"2026-12-08T11:21:53.035850Z\",\n    \"id\": \"<collection-id-1>\",\n    \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n    \"name\": \"postman-capture\",\n    \"retentionDays\": null\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enrollment",
+      "description": "Add faces to a collection, list and update them, and group faces into users.",
+      "item": [
+        {
+          "name": "Enroll one face",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faceId\": \"{{faceId}}\",\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"subjectRef\": \"subject-123\",\n  \"consentRef\": \"consent-123\",\n  \"metadata\": {\n    \"source\": \"tutorial\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nOpenAPI operation: `enrollFace`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"faceId\": \"{{faceId}}\",\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"subjectRef\": \"subject-123\",\n  \"consentRef\": \"consent-123\",\n  \"metadata\": {\n    \"source\": \"tutorial\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nOpenAPI operation: `enrollFace`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"face\": {\n    \"expiresAt\": null,\n    \"id\": \"<face-id-1>\",\n    \"metadata\": {\n      \"source\": \"tutorial\"\n    },\n    \"subjectRef\": \"subject-123\"\n  },\n  \"indexingState\": \"pending\",\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Enroll all faces in an image (batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  },\n  \"maxFaces\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nOpenAPI operation: `enrollFace`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  },\n  \"maxFaces\": 10\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nOpenAPI operation: `enrollFace`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"batchId\": \"<batch-id-1>\",\n  \"faces\": [\n    {\n      \"boundingBox\": {\n        \"height\": 0.10568068440755209,\n        \"left\": 0.6224494934082031,\n        \"top\": 0.20986161295572917,\n        \"width\": 0.06263052622477214\n      },\n      \"confidence\": 0.8108769655227661,\n      \"expiresAt\": null,\n      \"id\": \"<face-id-2>\",\n      \"metadata\": {},\n      \"state\": \"active\",\n      \"subjectRef\": null\n    },\n    {\n      \"boundingBox\": {\n        \"height\": 0.09229770914713542,\n        \"left\": 0.7577552159627279,\n        \"top\": 0.27508514404296874,\n        \"width\": 0.05905310312906901\n      },\n      \"confidence\": 0.8511661291122437,\n      \"expiresAt\": null,\n      \"id\": \"<face-id-3>\",\n      \"metadata\": {},\n      \"state\": \"active\",\n      \"subjectRef\": null\n    },\n    {\n      \"boundingBox\": {\n        \"height\": 0.09201094563802084,\n        \"left\": 0.28076534271240233,\n        \"top\": 0.19646728515625,\n        \"width\": 0.05442399978637695\n      },\n      \"confidence\": 0.8748983144760132,\n      \"expiresAt\": null,\n      \"id\": \"<face-id-4>\",\n      \"metadata\": {},\n      \"state\": \"active\",\n      \"subjectRef\": null\n    },\n    {\n      \"boundingBox\": {\n        \"height\": 0.08829579671223958,\n        \"left\": 0.14192860921223957,\n        \"top\": 0.26171868896484374,\n        \"width\": 0.05670803387959798\n      },\n      \"confidence\": 0.8485497236251831,\n      \"expiresAt\": null,\n      \"id\": \"<face-id-5>\",\n      \"metadata\": {},\n      \"state\": \"active\",\n      \"subjectRef\": null\n    },\n    {\n      \"boundingBox\": {\n        \"height\": 0.08832718912760416,\n        \"left\": 0.459384568532308,\n        \"top\": 0.17322304280598955,\n        \"width\": 0.0527151107788086\n      },\n      \"confidence\": 0.873170018196106,\n      \"expiresAt\": null,\n      \"id\": \"<face-id-6>\",\n      \"metadata\": {},\n      \"state\": \"active\",\n      \"subjectRef\": null\n    }\n  ],\n  \"indexingState\": \"pending\",\n  \"requestId\": \"<request-id>\",\n  \"unindexedFaces\": {\n    \"lowQuality\": 0,\n    \"overLimit\": 0\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List faces",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "List or filter faces in a collection\n\nLists active, unexpired metadata in UUID order within the credential tenant and purpose. Withdrawn consent and erased subject generations are excluded immediately. Responses contain no templates, images or consent references. Pagination is live, not a snapshot; nextCursor is null when no further visible record existed during this request. Pass a non-null nextCursor as after. Optional filters subjectRef, userId (active Collection User association), faceIds and metadata[<key>]=<value> combine with AND and with after/limit pagination. Unknown, duplicate or invalid query parameters return 400 INVALID_REQUEST.\n\nOpenAPI operation: `listFaces`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "List or filter faces in a collection\n\nLists active, unexpired metadata in UUID order within the credential tenant and purpose. Withdrawn consent and erased subject generations are excluded immediately. Responses contain no templates, images or consent references. Pagination is live, not a snapshot; nextCursor is null when no further visible record existed during this request. Pass a non-null nextCursor as after. Optional filters subjectRef, userId (active Collection User association), faceIds and metadata[<key>]=<value> combine with AND and with after/limit pagination. Unknown, duplicate or invalid query parameters return 400 INVALID_REQUEST.\n\nOpenAPI operation: `listFaces`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"nextCursor\": null,\n  \"records\": [\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-2>\",\n      \"metadata\": {},\n      \"subjectRef\": null\n    },\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-1>\",\n      \"metadata\": {\n        \"source\": \"tutorial\"\n      },\n      \"subjectRef\": \"subject-123\"\n    },\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-5>\",\n      \"metadata\": {},\n      \"subjectRef\": null\n    },\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-3>\",\n      \"metadata\": {},\n      \"subjectRef\": null\n    },\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-4>\",\n      \"metadata\": {},\n      \"subjectRef\": null\n    },\n    {\n      \"expiresAt\": null,\n      \"id\": \"<face-id-6>\",\n      \"metadata\": {},\n      \"subjectRef\": null\n    }\n  ],\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update face metadata",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces",
+                "{{faceId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"source\": \"tutorial\",\n    \"reviewed\": \"true\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Update face metadata\n\nUpdates face metadata in place without re-embedding or credit debit, and asynchronously syncs search filter attributes. By default metadata is merged: a string sets or overwrites a key and null removes it. With replace true the object replaces all metadata, null values are rejected and {} clears it. The result must satisfy the Metadata rules. Deleted, expired, withdrawn-consent and erased-subject faces return 404.\n\nOpenAPI operation: `updateFace`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces",
+                    "{{faceId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"metadata\": {\n    \"source\": \"tutorial\",\n    \"reviewed\": \"true\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Update face metadata\n\nUpdates face metadata in place without re-embedding or credit debit, and asynchronously syncs search filter attributes. By default metadata is merged: a string sets or overwrites a key and null removes it. With replace true the object replaces all metadata, null values are rejected and {} clears it. The result must satisfy the Metadata rules. Deleted, expired, withdrawn-consent and erased-subject faces return 404.\n\nOpenAPI operation: `updateFace`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"face\": {\n    \"expiresAt\": null,\n    \"id\": \"<face-id-1>\",\n    \"metadata\": {\n      \"reviewed\": \"true\",\n      \"source\": \"tutorial\"\n    },\n    \"subjectRef\": \"subject-123\"\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Create a user in a collection\n\nCreates an empty user (status CREATED) in the collection. Free operation. User IDs are caller-chosen, never sent to the vector index, and are scrubbed when the user is deleted.\n\nOpenAPI operation: `createUser`."
+          },
+          "response": [
+            {
+              "name": "201 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": \"{{userId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Create a user in a collection\n\nCreates an empty user (status CREATED) in the collection. Free operation. User IDs are caller-chosen, never sent to the vector index, and are scrubbed when the user is deleted.\n\nOpenAPI operation: `createUser`."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"<request-id>\",\n  \"user\": {\n    \"createdAt\": \"2026-12-08T11:22:04.042337Z\",\n    \"status\": \"CREATED\",\n    \"userId\": \"user-1\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "List users in a collection\n\nLists active users ordered by userId (byte order). Free operation.\n\nOpenAPI operation: `listUsers`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "List users in a collection\n\nLists active users ordered by userId (byte order). Free operation.\n\nOpenAPI operation: `listUsers`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"nextCursor\": null,\n  \"requestId\": \"<request-id>\",\n  \"users\": [\n    {\n      \"createdAt\": \"2026-12-08T11:22:04.042337Z\",\n      \"status\": \"ACTIVE\",\n      \"userId\": \"user-1\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Associate faces with user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/faces",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users",
+                "{{userId}}",
+                "faces"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Associate faces with a user\n\nAssociates up to 100 active faces with a user (at most 100 faces per user). Optional userMatchThreshold rejects faces whose cosine similarity (clamped to [0,1]) with the user's existing faces is below the threshold. Each requested faceId appears in exactly one result list. Billed once per successful call (Group 1).\n\nOpenAPI operation: `associateFaces`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/faces",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users",
+                    "{{userId}}",
+                    "faces"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Associate faces with a user\n\nAssociates up to 100 active faces with a user (at most 100 faces per user). Optional userMatchThreshold rejects faces whose cosine similarity (clamped to [0,1]) with the user's existing faces is below the threshold. Each requested faceId appears in exactly one result list. Billed once per successful call (Group 1).\n\nOpenAPI operation: `associateFaces`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"associatedFaces\": [\n    {\n      \"faceId\": \"<face-id-1>\"\n    }\n  ],\n  \"requestId\": \"<request-id>\",\n  \"unsuccessfulFaceAssociations\": [],\n  \"userStatus\": \"UPDATING\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Disassociate faces from user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/faces/disassociate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users",
+                "{{userId}}",
+                "faces",
+                "disassociate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Disassociate faces from a user\n\nDisassociates up to 100 faces from a user. The user is hidden from user search immediately until its aggregate vector is recomputed or removed in the background. Free operation.\n\nOpenAPI operation: `disassociateFaces`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/faces/disassociate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users",
+                    "{{userId}}",
+                    "faces",
+                    "disassociate"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Disassociate faces from a user\n\nDisassociates up to 100 faces from a user. The user is hidden from user search immediately until its aggregate vector is recomputed or removed in the background. Free operation.\n\nOpenAPI operation: `disassociateFaces`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"disassociatedFaces\": [\n    {\n      \"faceId\": \"<face-id-1>\"\n    }\n  ],\n  \"requestId\": \"<request-id>\",\n  \"unsuccessfulFaceDisassociations\": [],\n  \"userStatus\": \"UPDATING\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "description": "Search a collection by image, by enrolled face, or for users.",
+      "item": [
+        {
+          "name": "Search faces by image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Search a collection by image\n\nModel-bound approximate search over authenticated tenant/purpose/collection. Authoritative lifecycle filtering removes expired, deleted and withdrawn candidates. Empty results and fewer than limit are valid; no forced matches or raw embeddings. Operating-point versions identify calibration configuration, not independently proven accuracy. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `searchFaces`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/search",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "search"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Search a collection by image\n\nModel-bound approximate search over authenticated tenant/purpose/collection. Authoritative lifecycle filtering removes expired, deleted and withdrawn candidates. Empty results and fewer than limit are valid; no forced matches or raw embeddings. Operating-point versions identify calibration configuration, not independently proven accuracy. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nOpenAPI operation: `searchFaces`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"matches\": [\n    {\n      \"faceId\": \"<face-id-1>\",\n      \"metadata\": {\n        \"source\": \"tutorial\"\n      },\n      \"score\": 0.8223742246627808,\n      \"subjectRef\": \"subject-123\"\n    },\n    {\n      \"faceId\": \"<face-id-5>\",\n      \"metadata\": {},\n      \"score\": 0.7722012996673584,\n      \"subjectRef\": null\n    }\n  ],\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"operatingPointVersion\": \"sha256:acf86937f785410b21c04761ea0af9081a4bf348b4c178cdbf2abe58ece2a73e\",\n  \"requestId\": \"<request-id>\",\n  \"threshold\": 0.28\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search faces by face ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces",
+                "{{faceId}}",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Search a collection by an enrolled face\n\nSearches the collection using the stored encrypted template of an active, unexpired enrolled face without processing a new image. Excludes the query faceId from returned matches and applies authoritative lifecycle visibility checks.\n\nOpenAPI operation: `searchFacesById`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}/search",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces",
+                    "{{faceId}}",
+                    "search"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Search a collection by an enrolled face\n\nSearches the collection using the stored encrypted template of an active, unexpired enrolled face without processing a new image. Excludes the query faceId from returned matches and applies authoritative lifecycle visibility checks.\n\nOpenAPI operation: `searchFacesById`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"matches\": [\n    {\n      \"faceId\": \"<face-id-5>\",\n      \"metadata\": {},\n      \"score\": 0.8567233085632324,\n      \"subjectRef\": null\n    }\n  ],\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"operatingPointVersion\": \"sha256:acf86937f785410b21c04761ea0af9081a4bf348b4c178cdbf2abe58ece2a73e\",\n  \"requestId\": \"<request-id>\",\n  \"threshold\": 0.28\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search users by image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Search users by image or face\n\nSearches users by exactly one of an image (faceSelection single or largest) or a stored faceId. Users are matched by the L2-normalized mean of their associated faces in an index namespace disjoint from face search. Users with pending removals are hidden. Billed once per successful call (Group 1).\n\nOpenAPI operation: `searchUsers`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/search",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users",
+                    "search"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"{{targetImageBase64}}\"\n  },\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Search users by image or face\n\nSearches users by exactly one of an image (faceSelection single or largest) or a stored faceId. Users are matched by the L2-normalized mean of their associated faces in an index namespace disjoint from face search. Users with pending removals are hidden. Billed once per successful call (Group 1).\n\nOpenAPI operation: `searchUsers`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"operatingPointVersion\": \"sha256:acf86937f785410b21c04761ea0af9081a4bf348b4c178cdbf2abe58ece2a73e\",\n  \"requestId\": \"<request-id>\",\n  \"threshold\": 0.28,\n  \"userMatches\": [\n    {\n      \"similarity\": 0.8223742246627808,\n      \"user\": {\n        \"status\": \"ACTIVE\",\n        \"userId\": \"user-1\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search users by user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users",
+                "{{userId}}",
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Search users similar to a user\n\nSearches other users using the aggregate vector of the given user's active faces. The query user is excluded. Billed once per successful call (Group 1).\n\nOpenAPI operation: `searchUsersByUser`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}/search",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users",
+                    "{{userId}}",
+                    "search"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operatingPoint\": \"default\",\n  \"limit\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Search users similar to a user\n\nSearches other users using the aggregate vector of the given user's active faces. The query user is excluded. Billed once per successful call (Group 1).\n\nOpenAPI operation: `searchUsersByUser`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"modelVersion\": \"sha256:71f23c85187ccdafab84875f6a90dfbc3f24e3fbda88bf0ec75ff1c6938eaf66\",\n  \"operatingPointVersion\": \"sha256:acf86937f785410b21c04761ea0af9081a4bf348b4c178cdbf2abe58ece2a73e\",\n  \"requestId\": \"<request-id>\",\n  \"threshold\": 0.28,\n  \"userMatches\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Privacy and deletion",
+      "description": "Delete faces and users, withdraw consent and request scoped erasure. All return 202; poll operations where returned.",
+      "item": [
+        {
+          "name": "Delete one face",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces",
+                "{{faceId}}"
+              ]
+            },
+            "description": "Delete a face\n\nImmediately suppresses authoritative visibility and schedules index erasure. Repeated deletion is accepted; the response does not claim physical erasure is complete.\n\nOpenAPI operation: `deleteFace`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/{{faceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces",
+                    "{{faceId}}"
+                  ]
+                },
+                "description": "Delete a face\n\nImmediately suppresses authoritative visibility and schedules index erasure. Repeated deletion is accepted; the response does not claim physical erasure is complete.\n\nOpenAPI operation: `deleteFace`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"<request-id>\",\n  \"state\": \"deletion_pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete faces (batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces",
+                "delete"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Delete several faces\n\nAtomically deletes up to 4096 active faces in a collection, starts purging them in the background, and returns a pollable operation ID that completes only after every deleted face has been purged. Free operation (no credit debit). Requires a non-nil UUID Idempotency-Key header.\n\nOpenAPI operation: `deleteFaces`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces/delete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces",
+                    "delete"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"faceIds\": [\n    \"{{faceId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Delete several faces\n\nAtomically deletes up to 4096 active faces in a collection, starts purging them in the background, and returns a pollable operation ID that completes only after every deleted face has been purged. Free operation (no credit debit). Requires a non-nil UUID Idempotency-Key header.\n\nOpenAPI operation: `deleteFaces`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"deletedFaceIds\": [\n    \"<face-id-3>\",\n    \"<face-id-4>\"\n  ],\n  \"operation\": {\n    \"createdAt\": \"2026-12-08T11:22:15.459564Z\",\n    \"id\": \"<operation-id-1>\",\n    \"state\": \"pending\"\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('operationId', pm.response.json().operation.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Delete a user\n\nDeletes a user: scrubs the userId, disassociates every face, and removes the user's aggregate vector from search in the background. The userId can be reused immediately. Free operation.\n\nOpenAPI operation: `deleteUser`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/users/{{userId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "users",
+                    "{{userId}}"
+                  ]
+                },
+                "description": "Delete a user\n\nDeletes a user: scrubs the userId, disassociates every face, and removes the user's aggregate vector from search in the background. The userId can be reused immediately. Free operation.\n\nOpenAPI operation: `deleteUser`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"<request-id>\",\n  \"state\": \"deletion_pending\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Withdraw consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/consents/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "consents",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consentRef\": \"consent-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Withdraw a consent reference\n\nWithdraws this consent reference across the authenticated tenant and purpose, immediately suppressing search visibility. Repeatable and blocks new enrollment using this reference. Physical erasure remains asynchronous.\n\nOpenAPI operation: `withdrawConsent`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/consents/withdraw",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "consents",
+                    "withdraw"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"consentRef\": \"consent-123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Withdraw a consent reference\n\nWithdraws this consent reference across the authenticated tenant and purpose, immediately suppressing search visibility. Repeatable and blocks new enrollment using this reference. Physical erasure remains asynchronous.\n\nOpenAPI operation: `withdrawConsent`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"erasureState\": \"pending\",\n  \"requestId\": \"<request-id>\",\n  \"state\": \"withdrawn\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Request subject erasure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/erasure-requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "erasure-requests"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectId\": \"subject-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Request erasure by subject or consent reference\n\nRequests durable erasure across collections in the credential tenant and purpose. Exactly one selector is required: subjectId matches enrollment subjectRef and requires subjects:erase; consentReference matches consentRef and requires faces:delete. Subject erasure captures a generation and does not indefinitely ban future enrollment; later generations still require valid consent. Consent erasure permanently withdraws that consent reference. Retry the same Idempotency-Key and target for the same operation; changed targets conflict. The request is accepted only after it is durably recorded and your credential is revalidated. Poll GET /v1/operations/{operationId}; pending is not proof of full erasure.\n\nOpenAPI operation: `requestErasure`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{$guid}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/erasure-requests",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "erasure-requests"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subjectId\": \"subject-123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Request erasure by subject or consent reference\n\nRequests durable erasure across collections in the credential tenant and purpose. Exactly one selector is required: subjectId matches enrollment subjectRef and requires subjects:erase; consentReference matches consentRef and requires faces:delete. Subject erasure captures a generation and does not indefinitely ban future enrollment; later generations still require valid consent. Consent erasure permanently withdraws that consent reference. Retry the same Idempotency-Key and target for the same operation; changed targets conflict. The request is accepted only after it is durably recorded and your credential is revalidated. Poll GET /v1/operations/{operationId}; pending is not proof of full erasure.\n\nOpenAPI operation: `requestErasure`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"operation\": {\n    \"createdAt\": \"2026-12-08T11:22:17.334357Z\",\n    \"id\": \"<operation-id-2>\",\n    \"state\": \"pending\"\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('operationId', pm.response.json().operation.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cleanup",
+      "description": "Delete the demo collection last, so a top-to-bottom run keeps it available for enrollment and search. Deletion is asynchronous: poll the returned operation until it is completed.",
+      "item": [
+        {
+          "name": "Delete collection",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}"
+              ]
+            },
+            "description": "Delete a collection\n\nOpenAPI operation: `deleteCollection`."
+          },
+          "response": [
+            {
+              "name": "202 captured from production (redacted)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}"
+                  ]
+                },
+                "description": "Delete a collection\n\nOpenAPI operation: `deleteCollection`."
+              },
+              "status": "Accepted",
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"operation\": {\n    \"createdAt\": \"2026-12-08T11:22:20.153769Z\",\n    \"id\": \"<operation-id-3>\",\n    \"state\": \"pending\"\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 300) pm.collectionVariables.set('operationId', pm.response.json().operation.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get operation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/operations/{{operationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "operations",
+                "{{operationId}}"
+              ]
+            },
+            "description": "Get the status of an asynchronous operation\n\nOpenAPI operation: `getOperation`."
+          },
+          "response": [
+            {
+              "name": "200 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/operations/{{operationId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "operations",
+                    "{{operationId}}"
+                  ]
+                },
+                "description": "Get the status of an asynchronous operation\n\nOpenAPI operation: `getOperation`."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"operation\": {\n    \"createdAt\": \"2026-12-08T11:22:20.153769Z\",\n    \"id\": \"<operation-id-3>\",\n    \"state\": \"completed\"\n  },\n  \"requestId\": \"<request-id>\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Errors and limits",
+      "description": "Each request reproduces one error. Errors use {\"error\": {\"code\", \"message\", \"requestId\", \"reason\"?}}. Failed requests are not charged.",
+      "item": [
+        {
+          "name": "400 invalid image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/detect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"bm90LWFuLWltYWdl\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nThe image bytes are not a JPEG, PNG or WebP image. Free.\n\nOpenAPI operation: `detectFaces`."
+          },
+          "response": [
+            {
+              "name": "400 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/faces/detect",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "faces",
+                    "detect"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"bm90LWFuLWltYWdl\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nThe image bytes are not a JPEG, PNG or WebP image. Free.\n\nOpenAPI operation: `detectFaces`."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"INVALID_IMAGE\",\n    \"message\": \"Provide a valid JPEG, PNG, or WebP image\",\n    \"requestId\": \"<request-id>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "401 invalid API key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/detect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "hmn_live_0000000000000000000000000000000000000000000",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nA syntactically valid but unknown key. Free.\n\nOpenAPI operation: `detectFaces`."
+          },
+          "response": [
+            {
+              "name": "401 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/faces/detect",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "faces",
+                    "detect"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "hmn_live_0000000000000000000000000000000000000000000",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nA syntactically valid but unknown key. Free.\n\nOpenAPI operation: `detectFaces`."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"UNAUTHORIZED\",\n    \"message\": \"A valid API credential is required\",\n    \"requestId\": \"<request-id>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "402 insufficient credits",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/detect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "detect"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image\": {\n    \"base64\": \"{{imageBase64}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Detect faces in an image\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nReturned with code INSUFFICIENT_CREDITS when the organization has no credit for a charged call. No saved example is included.\n\nOpenAPI operation: `detectFaces`."
+          },
+          "response": []
+        },
+        {
+          "name": "404 unknown collection",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}"
+              ]
+            },
+            "description": "Get a collection\n\nUnknown or inaccessible collection ID. Free.\n\nOpenAPI operation: `getCollection`."
+          },
+          "response": [
+            {
+              "name": "404 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}"
+                  ]
+                },
+                "description": "Get a collection\n\nUnknown or inaccessible collection ID. Free.\n\nOpenAPI operation: `getCollection`."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Resource not found\",\n    \"requestId\": \"<request-id>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "422 more than one face (compare)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/faces/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "faces",
+                "compare"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceImage\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  },\n  \"targetImage\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"operatingPoint\": \"default\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Compare the faces in two images\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nEach compare image must contain exactly one face. error.reason is MULTIPLE_FACES_DETECTED or NO_FACE_DETECTED. Free.\n\nOpenAPI operation: `compareFaces`."
+          },
+          "response": [
+            {
+              "name": "422 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/faces/compare",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "faces",
+                    "compare"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceImage\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  },\n  \"targetImage\": {\n    \"base64\": \"{{imageBase64}}\"\n  },\n  \"operatingPoint\": \"default\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Compare the faces in two images\n\n Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused.\n\nEach compare image must contain exactly one face. error.reason is MULTIPLE_FACES_DETECTED or NO_FACE_DETECTED. Free.\n\nOpenAPI operation: `compareFaces`."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"SINGLE_FACE_REQUIRED\",\n    \"message\": \"Each image must contain exactly one face\",\n    \"reason\": \"MULTIPLE_FACES_DETECTED\",\n    \"requestId\": \"<request-id>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "422 more than one face (enroll)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections",
+                "{{collectionId}}",
+                "faces"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faceId\": \"{{faceId}}\",\n  \"image\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nSingle-face enrollment needs exactly one face; use batch enrollment (no faceId) for group photos. Free.\n\nOpenAPI operation: `enrollFace`."
+          },
+          "response": [
+            {
+              "name": "422 captured from production (redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections/{{collectionId}}/faces",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections",
+                    "{{collectionId}}",
+                    "faces"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"faceId\": \"{{faceId}}\",\n  \"image\": {\n    \"base64\": \"{{groupImageBase64}}\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Enroll a face into a collection\n\nDurably accepts an encrypted template for asynchronous indexing. Repeat the same faceId and exact image bytes/metadata to retry; expiry compares at UTC microsecond precision. Changed request or deleted face identity conflicts. Pending does not guarantee immediate search visibility. Inference requests count toward your account's per-minute request limit. Every accepted attempt counts, including failed requests and retries; this limit controls request rate and is separate from billing. When the limit is reached the API returns 429 with a Retry-After header. If no request limit is configured for your account, inference requests are refused. Optional metadata: a flat object of up to 50 string keys (1-40 characters of A-Z, a-z, 0-9, _, . or -) mapped to string values of at most 500 characters without control characters. Use it for your own identifiers, such as {\"tenantId\":\"t_123\",\"tenantUserId\":\"u_9\"}. It is returned on enrolled faces and search matches, is not searchable or filterable, and is deleted with the face. Do not put sensitive personal data in metadata. Nested objects, arrays, numbers, booleans and null are rejected with 400 INVALID_REQUEST. Metadata is part of the enrollment request identity: a retry with different metadata conflicts. Omit faceId entirely for batch enrollment (explicit null is invalid). Batch mode requires Idempotency-Key and accepts maxFaces from 1 to 100, default 100. One successful image request is charged regardless of selected face count. Selected faces are ordered by descending clipped area in the provider attempt coordinates, with detector order breaking ties. A zero-face first pass may use the existing padded retry; ranking then uses padded attempt coordinates, not a global ranking after remapping to the original image. Optional references, expiry and metadata apply to every selected face. Selection above maxFaces is reported only as unindexedFaces.overLimit; no unselected biometric data is returned. Zero selected faces returns 422 SINGLE_FACE_REQUIRED without a charge. The batch commits all faces, a bounded receipt and the successful credit settlement atomically. Exact successful retries return the same face identifiers with current visibility; deleted or expired faces return only id and state unavailable and are never recreated. A failed or in-progress batch returns 409 ADMISSION_ALREADY_EXISTS; retry a failed operation deliberately with a new idempotency key. No embeddings are returned.\n\nSingle-face enrollment needs exactly one face; use batch enrollment (no faceId) for group photos. Free.\n\nOpenAPI operation: `enrollFace`."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "X-Request-Id",
+                  "value": "<request-id>"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"SINGLE_FACE_REQUIRED\",\n    \"message\": \"Each image must contain exactly one face\",\n    \"reason\": \"MULTIPLE_FACES_DETECTED\",\n    \"requestId\": \"<request-id>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rate or capacity limit (429/503)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/collections?limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "collections"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "List collections\n\nUnder load the API returns 429 with Retry-After, or the gateway returns 503 {\"message\":\"Service Unavailable\"} without X-Request-Id. Treat both as retry-later with backoff.\n\nOpenAPI operation: `listCollections`."
+          },
+          "response": [
+            {
+              "name": "503 captured from production (redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/collections?limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "collections"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "List collections\n\nUnder load the API returns 429 with Retry-After, or the gateway returns 503 {\"message\":\"Service Unavailable\"} without X-Request-Id. Treat both as retry-later with backoff.\n\nOpenAPI operation: `listCollections`."
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Service Unavailable\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.huemn.com",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string",
+      "description": "Your Huemn API key. Paste it into Current value only; never commit or share it."
+    },
+    {
+      "key": "imageBase64",
+      "value": "",
+      "type": "string",
+      "description": "Base64 of a JPEG/PNG/WebP with exactly one face, at most 1 MiB decoded, no data-URL prefix."
+    },
+    {
+      "key": "targetImageBase64",
+      "value": "",
+      "type": "string",
+      "description": "Base64 of a second single-face image."
+    },
+    {
+      "key": "groupImageBase64",
+      "value": "",
+      "type": "string",
+      "description": "Base64 of an image with several faces."
+    },
+    {
+      "key": "imageContentLength",
+      "value": "",
+      "type": "string",
+      "description": "Exact byte size of the image to upload (a number)."
+    },
+    {
+      "key": "imageSha256",
+      "value": "",
+      "type": "string",
+      "description": "Lowercase hex SHA-256 of the exact bytes to upload."
+    },
+    {
+      "key": "collectionId",
+      "value": "",
+      "type": "string",
+      "description": "Set automatically by Create collection."
+    },
+    {
+      "key": "faceId",
+      "value": "11111111-2222-4333-8444-555555555555",
+      "type": "string",
+      "description": "Caller-chosen UUID for single-face enrollment; change it per enrollment."
+    },
+    {
+      "key": "userId",
+      "value": "user-1",
+      "type": "string"
+    },
+    {
+      "key": "operationId",
+      "value": "",
+      "type": "string",
+      "description": "Set automatically by deletion and erasure requests."
+    },
+    {
+      "key": "usageFrom",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "usageUntil",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

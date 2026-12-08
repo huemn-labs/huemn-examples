@@ -1,0 +1,19 @@
+{
+  "name": "huemn-examples-node",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "check": "tsc -p jsconfig.json"
+  },
+  "dependencies": {
+    "huemn": "0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

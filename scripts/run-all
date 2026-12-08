@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat >&2 <<'EOF'
+usage: scripts/run-all FACE_PHOTO SAME_PERSON_PHOTO OTHER_PHOTO
+
+Runs every Python and Node example against the production API with HUEMN_API_KEY.
+  FACE_PHOTO         one face (detect, compare source, enrollment)
+  SAME_PERSON_PHOTO  one face, a second photo of the same person (compare target, search probe)
+  OTHER_PHOTO        no face or several faces (errors example, expects a 422)
+Use photos of yourself or of people who gave you permission. This makes paid calls
+(10 successful billed requests, about $0.01) and deletes the collections it creates.
+EOF
+  exit 2
+}
+
+[ "$#" -eq 3 ] || usage
+if [ -z "${HUEMN_API_KEY:-}" ]; then
+  echo "HUEMN_API_KEY is not set; skipping the live run." >&2
+  exit 0
+fi
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+face="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+same="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
+other="$(cd "$(dirname "$3")" && pwd)/$(basename "$3")"
+python="${PYTHON:-python3}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+echo "Installing huemn in a fresh Python virtual environment and a fresh npm project..."
+"$python" -m venv "$work/venv"
+"$work/venv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$repo/python/requirements.txt"
+mkdir "$work/node"
+cp "$repo/node/package.json" "$repo/node/package-lock.json" "$repo"/node/*.mjs "$work/node/"
+(cd "$work/node" && npm ci --omit=dev --silent --no-audit --no-fund)
+
+failures=0
+run() {
+  local label="$1"
+  shift
+  echo
+  echo "=== $label"
+  if "$@"; then
+    echo "--- $label: ok"
+  else
+    echo "--- $label: FAILED"
+    failures=$((failures + 1))
+  fi
+}
+
+py="$work/venv/bin/python"
+run "python detect" "$py" "$repo/python/detect.py" "$face"
+run "python compare" "$py" "$repo/python/compare.py" "$face" "$same"
+run "python collection_search" "$py" "$repo/python/collection_search.py" "$face" "$same"
+run "python errors" "$py" "$repo/python/errors.py" "$face" "$other"
+run "node detect" node "$work/node/detect.mjs" "$face"
+run "node compare" node "$work/node/compare.mjs" "$face" "$same"
+run "node collection-search" node "$work/node/collection-search.mjs" "$face" "$same"
+run "node errors" node "$work/node/errors.mjs" "$face" "$other"
+
+echo
+if [ "$failures" -ne 0 ]; then
+  echo "$failures example(s) failed."
+  exit 1
+fi
+echo "All 8 examples passed."
