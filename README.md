@@ -21,7 +21,7 @@ The repository contains no face images. Every script takes image paths as argume
 
 ## Get an API key
 
-1. Sign up at [platform.huemn.com](https://platform.huemn.com/?entry=signup&utm_source=github&utm_medium=examples&utm_campaign=huemn-examples). Eligible new accounts get a one-time **$1 trial credit** (about 1,000 images); the platform Overview shows whether yours was granted.
+1. Sign up at [platform.huemn.com](https://platform.huemn.com/?entry=signup&utm_source=github&utm_medium=examples&utm_campaign=huemn-examples). Every new organization gets a one-time **$1 trial credit** (about 1,000 images).
 2. Create an API key in the platform and export it:
 
    ```sh
