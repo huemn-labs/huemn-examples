@@ -19,4 +19,4 @@ Use photos of yourself or of people who gave you permission. JPEG, PNG or WebP, 
 
 `collection_search.py` waits 30 seconds for indexing before its single search. Set `HUEMN_INDEXING_WAIT_SECONDS` to change that. It always deletes the collection it created and waits until the deletion operation completes.
 
-Lint locally with `pip install ruff==0.17.6 && ruff check . && ruff format --check .` (configuration in [../ruff.toml](../ruff.toml)).
+Lint locally with `pip install ruff==0.17.7 && ruff check . && ruff format --check .` (configuration in [../ruff.toml](../ruff.toml)).
