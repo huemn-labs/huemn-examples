@@ -21,8 +21,8 @@ The repository contains no face images. Every script takes image paths as argume
 
 ## Get an API key
 
-1. Sign up at [platform.huemn.com](https://platform.huemn.com/?entry=signup&utm_source=github&utm_medium=examples&utm_campaign=huemn-examples). Every new organization gets a one-time **$1 trial credit** (about 1,000 images).
-2. Create an API key in the platform and export it:
+1. Sign up at [platform.huemn.com](https://platform.huemn.com/?entry=signup&utm_source=github&utm_medium=examples&utm_campaign=huemn-examples). Verify your email before creating an organization. Eligible users can receive a $1 trial once while funds remain. Check **Billing** for your available credit.
+2. Create a key with **Detect faces** permission for this example. Set it in your local environment:
 
    ```sh
    export HUEMN_API_KEY="paste-your-key-here"
@@ -59,16 +59,27 @@ request 0f5c…: 1 face(s)
   face 1: confidence 0.835, quality high, box left=0.344 top=0.146 width=0.175 height=0.193
 ```
 
-Box values are fractions of the image width and height.
+Box values are fractions of the image width and height. A successful response with an empty `faces` array means no faces were found.
 
 **curl** (images up to 1 MiB):
 
 ```sh
-printf '{"image":{"base64":"%s"}}' "$(base64 < me.jpg | tr -d '\n')" |
-  curl -sS https://api.huemn.com/v1/faces/detect \
-    -H "Authorization: Bearer $HUEMN_API_KEY" \
-    -H "Content-Type: application/json" \
-    --data-binary @-
+(
+  case ${HUEMN_API_KEY:-} in
+    *[![:space:]]*) ;;
+    *) echo "Set HUEMN_API_KEY first." >&2; exit 1 ;;
+  esac
+  if [ ! -f me.jpg ] || [ ! -r me.jpg ] || [ ! -s me.jpg ] || [ "$(wc -c < me.jpg)" -gt 1048576 ]; then
+    echo "Use a readable, non-empty me.jpg of at most 1 MiB." >&2
+    exit 1
+  fi
+  encoded=$(base64 < me.jpg) || exit 1
+  printf '{"image":{"base64":"%s"}}' "$(printf '%s' "$encoded" | tr -d '\n\r')" |
+    curl -sS --fail-with-body https://api.huemn.com/v1/faces/detect \
+      -H "Authorization: Bearer $HUEMN_API_KEY" \
+      -H "Content-Type: application/json" \
+      --data-binary @-
+)
 ```
 
 To use the SDKs in your own project:
