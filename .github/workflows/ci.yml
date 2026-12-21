@@ -23,6 +23,8 @@ jobs:
       - name: Postman apiKey is empty
         run: |
           python3 -c "import json; v={x['key']: x.get('value') for x in json.load(open('postman/huemn.postman_collection.json'))['variable']}; assert v['apiKey'] == '', 'apiKey must be empty'"
+      - name: First-call example with offline curl stub
+        run: python3 scripts/test-first-call.py
       - name: run-all syntax
         run: bash -n scripts/run-all
 

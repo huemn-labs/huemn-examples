@@ -75,7 +75,7 @@ Enrollment returns `indexingState: "pending"`. Indexing is asynchronous and ther
 
 ## Pricing
 
-$1 per 1,000 billed images, with automatic monthly volume discounts (https://www.huemn.com/pricing/, `GET /v1/pricing`). Only successful requests are billed; failed requests, reads and deletions are free. Every new organization gets a one-time $1 trial credit.
+$1 per 1,000 billed images, with automatic monthly volume discounts (https://www.huemn.com/pricing/, `GET /v1/pricing`). Only successful requests are billed; failed requests, reads and deletions are free. Verify your email before creating an organization. Eligible users can receive a $1 trial once while funds remain. Check **Billing** for your available credit.
 
 ## Privacy rules
 
